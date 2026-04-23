@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL-X | Test Checkpoints</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background: #0a0e0c; color: #00ff41; padding: 40px; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .card { border: 1px solid #384a44; padding: 20px; background: #161d1b; }
+        canvas { background: white; padding: 10px; margin-top: 10px; }
+        h1 { border-bottom: 2px solid #00ff41; display: inline-block; padding-bottom: 10px; margin-bottom: 40px; letter-spacing: 5px; }
+    </style>
+</head>
+<body>
+    <h1>SENTINEL-X TEST CHECKPOINTS</h1>
+    <div class="grid">
+        <div class="card">
+            <h3>CHECKPOINT: ENGINE_ROOM_A1</h3>
+            <canvas id="qr1"></canvas>
+            <p>LOCATION: PORT SIDE TURBINE</p>
+        </div>
+        <div class="card">
+            <h3>CHECKPOINT: BRIDGE_DECK</h3>
+            <canvas id="qr2"></canvas>
+            <p>LOCATION: NAVIGATION CONSOLE</p>
+        </div>
+        <div class="card">
+            <h3>CHECKPOINT: AFT_DECK_SEC</h3>
+            <canvas id="qr3"></canvas>
+            <p>LOCATION: FIRE PUMP STATION</p>
+        </div>
+    </div>
+
+    <script>
+        QRCode.toCanvas(document.getElementById('qr1'), 'ENGINE_ROOM_A1', { width: 200 });
+        QRCode.toCanvas(document.getElementById('qr2'), 'BRIDGE_DECK', { width: 200 });
+        QRCode.toCanvas(document.getElementById('qr3'), 'AFT_DECK_SEC', { width: 200 });
+    </script>
+</body>
+</html>
